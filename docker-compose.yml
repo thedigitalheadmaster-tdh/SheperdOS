@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: shepherd_db
+    restart: always
+    environment:
+      POSTGRES_USER: shepherd_user
+      POSTGRES_PASSWORD: shepherd_password
+      POSTGRES_DB: shepherd_os
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
